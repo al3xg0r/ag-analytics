@@ -6,6 +6,11 @@ export function parseBrowser(ua) {
   if (!ua) return "Unknown";
   if (/Edg\//.test(ua)) return "Edge";
   if (/OPR\/|Opera/.test(ua)) return "Opera";
+  // Ladybird sends "Ladybird/<version>" plus Chrome/ and Safari/ tokens purely
+  // for compatibility with sites that sniff for those engines. Its own token
+  // must be checked before Chrome/, otherwise every Ladybird visit is counted
+  // as Chrome.
+  if (/Ladybird\//.test(ua)) return "Ladybird";
   if (/Brave/.test(ua)) return "Brave";
   if (/Firefox\//.test(ua)) return "Firefox";
   if (/CriOS/.test(ua)) return "Chrome"; // Chrome on iOS

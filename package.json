@@ -1,6 +1,6 @@
 {
   "name": "ag-analytics",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Lightweight, privacy-first, serverless multi-site web analytics built entirely on Cloudflare",
   "main": "src/index.js",
   "type": "module",
